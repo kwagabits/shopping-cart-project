@@ -3,10 +3,9 @@ import './App.css'
 import Navbar from './components/Navbar'
 
 function App() {
-  const [count, setCount] = useState(0)
-
+  
   return (
-    <>
+    <div className='container'>
 
       <div className='header'>
         <Navbar />
@@ -21,7 +20,7 @@ function App() {
         <h2>Created by Zu</h2>
       </div>
 
-    </>
+    </div>
   )
 }
 
