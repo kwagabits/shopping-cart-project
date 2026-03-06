@@ -1,18 +1,17 @@
 import './Home.css';
-import Logo from '../assets/logo.jpeg'
+import { Link } from 'react-router-dom';
+import Logo from '../assets/logo.jpg'
 
-function Home(){
-    return (
-        <div className='display'>
+const Home = () => {
+  return (
+    <div className="home-container">
+      <h2>Welcome to our Shop</h2>
+      <img src={Logo} className= 'logoImg' alt='Company Logo' />
+      <p>Find the best products here!</p>
+      <Link className='start-shopping' to="/shop">Start Shopping</Link>
+      
+    </div>
+  );
+};
 
-            <div className='logo'>
-                <img src={Logo} className="logo" alt="Buy Better logo" />
-            </div>
-
-            <p>This is Buy Better. Your number one online shopping center. Click shop and see what we have in store for you.</p>
-            <button className='shop'>Shop</button>
-        </div>
-    )
-}
-
-export default Home
+export default Home;

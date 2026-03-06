@@ -1,79 +1,44 @@
-import { useNavigate } from 'react-router-dom';
-import { AiOutlineCheckCircle } from 'react-icons/ai';
+import { Link } from 'react-router-dom';
 import './Cart.css';
 
-function Cart(){
+const Cart = ({ cartItems, removeFromCart, updateQuantity }) => {
 
-    const navigate = useNavigate();
+  const total = cartItems.reduce((sum, item) => sum + (item.price * item.quantity), 0);
 
+  if (cartItems.length === 0) {
     return (
-        <div className='cart-container'>
-
-            <button className='continue-shopping' onClick={() => navigate('/shop')}>Continue Shopping</button>
-            <div className='cart-list'>
-
-
-            </div>
-
-            <div className='cart-card-info'>
-                <h3>Card Details</h3>
-                <h4>Card Type</h4>
-                <div className='card-logos'>
-                    <img></img>
-                    <img></img>
-                    <img></img>
-                    <img></img>
-                </div>
-
-                <form className='card-form'>
-
-                    <label htmlFor="name">Name on Card</label>
-                    <input 
-                        type='text'
-                        id='name'
-                        name='name'
-                        placeholder='Name'
-                    />
-
-                    <label htmlFor="number">Card Number</label>
-                    <input 
-                        type='number'
-                        id='number'
-                        name='number'
-                        placeholder='1111 2222 3333 4444'
-                    />
-
-                    <label htmlFor="expiration">Expiration date</label>
-                    <input 
-                        type='date'
-                        id='expiration'
-                        name='expiration'
-                        placeholder='mm/yy'
-                    />
-
-                    <label htmlFor="CVV">CVV</label>
-                    <input 
-                        type='number'
-                        id='CVV'
-                        name='CVV'
-                        placeholder='123'
-                    />
-                </form>
-
-                <div className='purchase-totals'>
-                    <p>Subtotal:</p>
-                    <p>Shipping:</p>
-                    <p>Total(tax incl.):</p>
-
-                    <button className='checkout-btn'>$500  Checkout<AiOutlineCheckCircle /></button>
-                </div>
-
-
-
-            </div>
-        </div>
+      <div className='empty-cart'>
+        <h2>Your Cart</h2>
+        <p>Your cart is empty</p>
+        <Link className='continue-shopping' to="/shop">Continue Shopping</Link>
+      </div>
     )
+  }
 
-}
+  return (
+    <div className="cart-container">
+      <h2>Your Cart</h2>
+      {cartItems.map(item => (
+        <div className='cart-item' key={item.id}>
+          <img className='cart-item-img' src={item.image} alt={item.title} />
+          <div className='item-info'>
+            <h3>{item.title}</h3>
+            <p>${item.price}</p>
+            <div className='quantity'>
+              <span>Quantity: {item.quantity}</span>
+              <button onClick={() => updateQuantity(item.id, item.quantity - 1)}>-</button>
+              <button onClick={() => updateQuantity(item.id, item.quantity + 1)}>+</button>
+            </div>
+              <button className='removeBtn' onClick={() => removeFromCart(item.id)}>Remove</button>
+          </div>
+        </div>
+      ))}
+      <h3>Total: ${total.toFixed(2)}</h3>
+      <Link className='continue-shopping' to="/shop">Continue Shopping</Link>
+
+
+    </div>
+  );
+};
 
 export default Cart;

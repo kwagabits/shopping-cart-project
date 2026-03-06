@@ -1,0 +1,85 @@
+.shop-container {
+    flex: 1;
+    padding: 0.5rem;
+    text-align: center;
+    overflow-y: scroll;
+}
+
+.total-products {
+    font-weight: 800;
+}
+
+.shop-items {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 1rem;
+}
+
+.item-card {
+    border: 1px solid black;
+    border-radius: 4px;
+    margin: 1rem 0;
+    padding: 0.3rem;
+    background-color: rgb(107, 218, 218);
+    transition: transition 0.3 ease, background 0.2 ease;
+}
+
+.item-card:hover {
+    transform: transit;
+    background: paleturquoise;
+}
+
+.product-img {
+    width: 100%;
+    height: 8rem;
+    object-fit: contain;
+}
+
+.addBtn {
+    height: 2rem;
+    width: 8rem;
+    font-weight: 700;
+    color: black;
+    background-color: plum;
+    border-radius: 8px;
+}
+
+
+
+@media screen and (min-width: 768px) {
+    .addBtn {
+        font-size: 1rem;
+        height: 2.5rem;
+        width: 10rem;
+    }  
+}
+
+@media screen and (min-width: 1024px) {
+    .shop-container {
+        font-size: 1.5rem;
+    }
+
+    .shop-items {
+        grid-template-columns: repeat(3, 1fr);
+    }
+
+    .addBtn {
+        font-size: 1.5rem;
+        height: 3rem;
+        width: 12rem;
+    }
+    
+}
+
+@media screen and (min-width: 1440px) {
+    .shop-container {
+        font-size: 2rem;
+    }
+
+    .addBtn {
+        font-size: 2rem;
+        height: 3.2rem;
+        width: 14rem;
+    }
+    
+}
